@@ -5,9 +5,8 @@ permissions:
 jobs:
   python:
     runs-on: ubuntu-latest
+    container: python:3.9
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.9" }
       - run: python tests/test_offline.py
       - run: pip install . && cd / && python -c "import onepay_telegram"
