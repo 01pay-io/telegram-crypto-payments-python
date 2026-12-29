@@ -1,0 +1,18 @@
+[project]
+name = "onepay-telegram"
+version = "1.0.0"
+description = "01Pay crypto payments for Telegram bots (aiogram, python-telegram-bot, pyTelegramBotAPI). Standard library only."
+requires-python = ">=3.9"
+license = { text = "MIT" }
+readme = "README.md"
+
+[project.urls]
+Homepage = "https://01pay.io"
+Source = "https://github.com/01pay-io/telegram-crypto-payments-python"
+
+[tool.setuptools]
+py-modules = ["onepay_telegram"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"

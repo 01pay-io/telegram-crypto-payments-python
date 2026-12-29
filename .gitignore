@@ -1,0 +1,14 @@
+.DS_Store
+.env
+.env.*
+node_modules/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+vendor/
+bin/
+obj/
+target/
+*.gem
+orders.json
