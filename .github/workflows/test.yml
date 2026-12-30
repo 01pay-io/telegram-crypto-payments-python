@@ -7,6 +7,6 @@ jobs:
     runs-on: ubuntu-latest
     container: python:3.9
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: python tests/test_offline.py
       - run: pip install . && cd / && python -c "import onepay_telegram"
