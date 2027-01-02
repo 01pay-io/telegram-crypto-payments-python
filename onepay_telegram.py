@@ -57,13 +57,18 @@ class OnePayTelegram:
         self.bot_username = bot_username.lstrip("@")
         self._opener = urllib.request.build_opener(_NoRedirect())
 
-    def create(self, amount_usd: float, reference: Optional[str] = None, description: Optional[str] = None,
-               coins: Optional[list] = None, return_to_bot: bool = True) -> Dict[str, Any]:
-        """Open an order. The buyer picks the coin on the 01Pay page."""
+    def create(self, amount_usd: Optional[float] = None, reference: Optional[str] = None, description: Optional[str] = None,
+               coins: Optional[list] = None, return_to_bot: bool = True, *,
+               price_amount: Optional[float] = None, price_currency: Optional[str] = None) -> Dict[str, Any]:
+        """Open an order: amount_usd, or price_amount with price_currency (1000, "CZK"). The buyer picks the coin on the 01Pay page."""
+        own = price_amount is not None or price_currency is not None
+        if own == (amount_usd is not None) or (own and (price_amount is None or not price_currency)):
+            raise ValueError("Send amount_usd, or price_amount with price_currency")
         ref = reference or secrets.token_urlsafe(15).replace("-", "").replace("_", "")[:20]
         if not _REF_RE.match(ref):
             raise ValueError("reference: at most 64 characters of A-Za-z0-9_- (it travels in a /start link)")
-        body: Dict[str, Any] = {"order_id": f"tg_{ref}", "amount_usd": amount_usd}
+        body: Dict[str, Any] = {"order_id": f"tg_{ref}"}
+        body.update({"price_amount": price_amount, "price_currency": price_currency} if own else {"amount_usd": amount_usd})
         if description:
             body["description"] = description
         if coins:

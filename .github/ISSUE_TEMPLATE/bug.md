@@ -3,7 +3,7 @@ name: Bug
 about: Something does not work
 ---
 
-**Versions** (Python, operating system, this package: 1.0.0)
+**Versions** (Python, operating system, this package: 1.1.0)
 
 **What happens, and what you expected**
 

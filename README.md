@@ -42,6 +42,14 @@ if await asyncio.to_thread(pay.is_paid, order["id"]):
 asyncio.create_task(pay.awatch(pending, on_paid))
 ```
 
+## Prices in another currency
+
+If your prices are not in dollars, send them as they are. 01Pay converts the price at the current rate when the order is opened, and the buyer sees your price and the exact amount in the coin.
+
+```python
+order = await asyncio.to_thread(pay.create, price_amount=1000, price_currency="CZK", description="Premium, 1 month")
+```
+
 ## Test without money
 
 Create a test key (`01p_test_…`) in the [dashboard](https://app.01pay.io), under **API keys**. It comes with its own webhook secret. Create a payment as usual, then finish it with one request, or with a button on the payment page:
